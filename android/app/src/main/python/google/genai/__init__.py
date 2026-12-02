@@ -179,7 +179,7 @@ class _AioNamespace:
 
 
 class Client:
-    def __init__(self, api_key: str):
+    def __init__(self, api_key: str, http_options=None, **_kwargs):
         self.api_key = api_key
         self.aio = _AioNamespace(api_key)
 

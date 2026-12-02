@@ -36,7 +36,7 @@ A real-time, voice-interactive AI DJ prototype powered by Google's **Gemini Mult
 **AI DJ** connects a browser-based glassmorphism music deck with a local Python backend and Google's Gemini Multimodal Live API. The AI acts as an energetic, responsive DJ persona—cueing tracks, curating dynamic mixes, managing playlists, and speaking back over your music with automatic volume ducking.
 
 - **Platform:** Windows PC, Chrome/Edge browser
-- **AI Model:** `gemini-3.8-live` (configurable via `GEMINI_LIVE_MODEL` in `.env`)
+- **AI Model:** `gemini-4-live` (configurable via `GEMINI_LIVE_MODEL` in `.env`)
 - **Voice:** Zephyr (prebuilt natural voice config)
 - **Persona:** AI DJ — cool, energetic, slightly robotic club DJ
 - **Protocol Version:** 5 (client-server handshake on connect)
@@ -240,8 +240,8 @@ AUDIOBOOKS_DIR=C:\Users\YourUser\Audiobooks
 
 # Streaming: nothing to configure (Apple Music / Deezer previews are keyless; YouTube Music uses ytmusicapi + yt-dlp from requirements.txt).
 
-# Gemini Live Model (optional, defaults to gemini-3.8-live)
-GEMINI_LIVE_MODEL=gemini-3.8-live
+# Gemini Live Model (optional, defaults to gemini-4-live)
+GEMINI_LIVE_MODEL=gemini-4-live
 
 # Track search tool configuration (optional, defaults to true)
 USE_SEARCH_TOOL=true

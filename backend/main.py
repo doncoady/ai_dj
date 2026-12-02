@@ -128,7 +128,7 @@ MUSIC_DIR = Path(os.getenv("MUSIC_DIR", Path.home() / "Music"))
 _ab_dir = (os.getenv("AUDIOBOOKS_DIR") or "").strip()
 AUDIOBOOKS_DIR: Path | None = Path(_ab_dir) if _ab_dir else None
 USE_SEARCH_TOOL = os.getenv("USE_SEARCH_TOOL", "true").lower() == "true"
-GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-3.8-live")
+GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-4-live")
 # Console verbosity. HTTP_ACCESS_LOG=true re-enables uvicorn's per-request
 # lines (art/stream/static requests are still filtered out as noise).
 HTTP_ACCESS_LOG = os.getenv("HTTP_ACCESS_LOG", "false").lower() == "true"
@@ -3591,7 +3591,8 @@ async def ws_live_proxy(ws: WebSocket):
         await ws.close(code=1008)
         return
 
-    client = genai.Client(api_key=api_key)
+    # google-genai>=3.x defaults to v1, while BidiGenerateContent lives on v1beta.
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
 
     session = None
     session_stop = None
